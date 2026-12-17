@@ -33,26 +33,26 @@ module "compute_instances" {
   compute_instances = var.compute_instances
 }
 
-module "postgresql_flexible_server" {
-  depends_on                 = [module.resource_groups]
-  source                     = "../../Child_module/azuerrm_database_server"
-  postgresql_flexible_server = var.postgresql_flexible_server
-}
+# module "postgresql_flexible_server" {
+#   depends_on                 = [module.resource_groups]
+#   source                     = "../../Child_module/azuerrm_database_server"
+#   postgresql_flexible_server = var.postgresql_flexible_server
+# }
 
-module "postgresql_flexible_server_database" {
-  depends_on                          = [module.postgresql_flexible_server]
-  source                              = "../../Child_module/azurerm_database"
-  postgresql_flexible_server_database = var.postgresql_flexible_server_database
-}
+# module "postgresql_flexible_server_database" {
+#   depends_on                          = [module.postgresql_flexible_server]
+#   source                              = "../../Child_module/azurerm_database"
+#   postgresql_flexible_server_database = var.postgresql_flexible_server_database
+# }
 
-module "bastion_host" {
-  depends_on   = [module.subnets, module.public_ip]
-  source       = "../../Child_module/azurerm_bastion_host"
-  bastion_host = var.bastion_host
-}
+# module "bastion_host" {
+#   depends_on   = [module.subnets, module.public_ip]
+#   source       = "../../Child_module/azurerm_bastion_host"
+#   bastion_host = var.bastion_host
+# }
 
-module "azurerm_application_gateway" {
-  depends_on = [module.subnets, module.public_ip, module.compute_instances]
-  source     = "../../Child_module/azurerm_application_gateway"
-  appgateway = var.appgateway
-}
+# module "azurerm_application_gateway" {
+#   depends_on = [module.subnets, module.public_ip, module.compute_instances]
+#   source     = "../../Child_module/azurerm_application_gateway"
+#   appgateway = var.appgateway
+# }

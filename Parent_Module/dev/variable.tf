@@ -34,15 +34,15 @@ variable "subnets" {
   }))
 }
 
-variable "bastion_host" {
-  type = map(object({
-    bastion_name                 = string
-    bastion_location             = string
-    bastion_resource_group_name  = string
-    bastion_subnet_id            = string
-    bastion_public_ip_address_id = string
-  }))
-}
+# variable "bastion_host" {
+#   type = map(object({
+#     bastion_name                 = string
+#     bastion_location             = string
+#     bastion_resource_group_name  = string
+#     bastion_subnet_id            = string
+#     bastion_public_ip_address_id = string
+#   }))
+# }
 
 variable "compute_instances" {
   type = map(object({
@@ -81,24 +81,24 @@ variable "publicIp" {
   }))
 }
 
-variable "postgresql_flexible_server" {
-  type = map(object({
-    postgresql_flexible_server_name = string
-    resource_group_name             = string
-    location                        = string
-    administrator_login             = string
-    administrator_password          = string
-  }))
-}
+# variable "postgresql_flexible_server" {
+#   type = map(object({
+#     postgresql_flexible_server_name = string
+#     resource_group_name             = string
+#     location                        = string
+#     administrator_login             = string
+#     administrator_password          = string
+#   }))
+# }
 
-variable "postgresql_flexible_server_database" {
-  type = map(object({
-    postgresql_flexible_server_database_name = string
-    postgresql_flexible_server_id            = string
-  }))
-}
+# variable "postgresql_flexible_server_database" {
+#   type = map(object({
+#     postgresql_flexible_server_database_name = string
+#     postgresql_flexible_server_id            = string
+#   }))
+# }
 
-variable "appgateway" {
-  type = map(any)
-}
+# variable "appgateway" {
+#   type = map(any)
+# }
 
